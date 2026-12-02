@@ -1,142 +1,32 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#243d19">
-  <meta name="description" content="FROTH — beautifully made drinks, mixed your way.">
-  <title>FROTH — Find Your Green Moment</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FROTH — Find Your Green Moment</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="FROTH home"><span class="brand-mark">♥</span> FROTH</a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#menu">Our Drinks</a><a href="#story">Our Story</a><a href="#footer">Find Us</a>
-    </nav>
-    <button class="cart-pill" id="cartButton" aria-label="Shopping bag"><span>Bag</span><b id="cartCount">0</b></button>
-  </header>
-
-  <main>
-    <section class="hero flavor-matcha" id="home">
-      <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> YOUR DAILY LITTLE RITUAL</p>
-        <h1 id="heroTitle">Matcha Ritual</h1>
-        <h2 id="heroSubtitle">FIND YOUR GREEN MOMENT.</h2>
-        <p class="hero-description" id="heroDescription">A little calm in a cup. Ceremonial matcha, softly whisked and poured over creamy oat milk. Your moment, made beautifully.</p>
-        <div class="hero-price"><span id="heroPrice">$6.25</span><small> / made fresh, just for you</small></div>
-        <a class="text-link" href="#menu">EXPLORE THE MENU <span>↗</span></a>
-      </div>
-
-      <div class="product-stage" aria-label="Selected FROTH drink">
-        <div class="product-orbit orbit-a"></div><div class="product-orbit orbit-b"></div>
-        <div class="floating garnish garnish-leaf">✦</div><div class="floating garnish garnish-cube">◆</div>
-        <div class="floating garnish garnish-splash">✳</div>
-        <div class="cup-wrap" id="heroCup">
-          <svg class="drink-svg" viewBox="0 0 360 520" role="img" aria-label="Illustration of an iced FROTH drink">
-            <defs>
-              <linearGradient id="cupGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".22" stop-color="#fff" stop-opacity=".08"/><stop offset=".75" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-              <linearGradient id="drinkFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--drink-light)"/><stop offset=".55" stop-color="var(--drink-color)"/><stop offset="1" stop-color="var(--drink-dark)"/></linearGradient>
-              <filter id="cupShadow"><feGaussianBlur stdDeviation="9"/></filter>
-              <clipPath id="cupClip"><path d="M78 143 L282 143 L255 450 Q180 474 105 450 Z"/></clipPath>
-            </defs>
-            <ellipse cx="181" cy="476" rx="116" ry="20" fill="#16220e" opacity=".24" filter="url(#cupShadow)"/>
-            <path d="M178 125 L195 24" stroke="#153b29" stroke-width="12" stroke-linecap="round"/>
-            <path d="M77 128 Q180 105 284 128 L282 151 Q180 169 78 151Z" fill="#fff" opacity=".6"/>
-            <ellipse cx="180" cy="130" rx="104" ry="25" fill="#f8f7ed" opacity=".8"/>
-            <path d="M78 143 L282 143 L255 450 Q180 474 105 450Z" fill="url(#drinkFill)" stroke="#fff" stroke-opacity=".62" stroke-width="5"/>
-            <g clip-path="url(#cupClip)" opacity=".55">
-              <path d="M95 180 Q130 145 159 194 T220 190 T280 178 L270 470 L90 470Z" fill="var(--drink-light)" opacity=".4"/>
-              <path d="M100 242 Q130 216 153 244 T203 245 T270 228" fill="none" stroke="#fff" stroke-width="10" opacity=".48"/>
-              <path d="M105 330 Q130 305 160 330 T220 326 T270 312" fill="none" stroke="#fff" stroke-width="8" opacity=".3"/>
-              <g fill="#fff" opacity=".42"><rect x="117" y="190" width="28" height="34" rx="8" transform="rotate(-18 117 190)"/><rect x="213" y="265" width="31" height="37" rx="8" transform="rotate(20 213 265)"/><rect x="150" y="365" width="28" height="34" rx="8" transform="rotate(-12 150 365)"/></g>
-            </g>
-            <path d="M85 154 Q77 260 110 430" fill="none" stroke="#fff" stroke-width="8" opacity=".35" stroke-linecap="round"/>
-            <path d="M280 164 Q275 300 251 420" fill="none" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/>
-            <ellipse cx="180" cy="145" rx="102" ry="15" fill="#fff" opacity=".17"/>
-            <circle cx="180" cy="292" r="57" fill="#fff" opacity=".94"/>
-            <circle cx="180" cy="292" r="51" fill="var(--drink-dark)"/>
-            <text x="180" y="286" text-anchor="middle" fill="#fff" font-family="Oswald,sans-serif" font-size="22" letter-spacing="2">FROTH</text>
-            <path d="M146 303 Q180 319 214 303" fill="none" stroke="#fff" stroke-width="1.4" opacity=".75"/>
-            <path d="M110 145 Q180 162 250 145" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>
-            <path d="M76 145 Q180 170 284 145" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>
-          </svg>
-          <div class="cup-glow"></div>
-        </div>
-        <div class="product-caption"><span>01 / 06</span><span>CRAFTED WITH CARE</span></div>
-      </div>
-
-      <aside class="customizer">
-        <div class="customizer-heading"><span>MAKE IT YOURS</span><span class="spark">✳</span></div>
-        <div class="option-group">
-          <div class="option-label"><span>SIZE</span><small>Choose your cup</small></div>
-          <div class="segmented" id="sizeOptions">
-            <button class="selected" data-size="Regular" data-add="0">Regular</button><button data-size="Large" data-add="0.75">Large <i>+$0.75</i></button>
-          </div>
-        </div>
-        <div class="option-group">
-          <div class="option-label"><span>ICE LEVEL</span><small>How cool?</small></div>
-          <div class="segmented thirds" id="iceOptions"><button class="selected" data-ice="Regular">Regular</button><button data-ice="Light">Light</button><button data-ice="No ice">No ice</button></div>
-        </div>
-        <div class="option-group">
-          <div class="option-label"><span>SWEETNESS</span><small>Just how you like it</small></div>
-          <div class="segmented thirds" id="sweetOptions"><button data-sweet="0%">0%</button><button data-sweet="50%">50%</button><button class="selected" data-sweet="100%">100%</button></div>
-        </div>
-        <div class="option-group milk-group">
-          <div class="option-label"><span>YOUR MILK</span><small>Pick a favourite</small></div>
-          <div class="select-wrap"><select id="milk"><option>Oat milk</option><option>Whole milk</option><option>Almond milk</option><option>Coconut milk</option></select><span>⌄</span></div>
-        </div>
-        <div class="option-group">
-          <div class="option-label"><span>EXTRAS</span><small>A little something</small></div>
-          <label class="extra-option"><span><input type="checkbox" class="extra" value="Vanilla cold foam" data-add="0.75"> Vanilla cold foam</span><b>+$0.75</b></label>
-          <label class="extra-option"><span><input type="checkbox" class="extra" value="Espresso shot" data-add="1"> Espresso shot</span><b>+$1.00</b></label>
-        </div>
-        <div class="customizer-bottom"><div><small>TOTAL</small><strong id="totalPrice">$6.25</strong></div><button id="addToBag">ADD TO BAG <span>↗</span></button></div>
-      </aside>
-      <div class="flavor-picker" id="flavorPicker" aria-label="Choose a flavor">
-        <button class="flavor-dot active" data-flavor="matcha" aria-label="Matcha Ritual"><span>🍵</span></button>
-        <button class="flavor-dot" data-flavor="caramel" aria-label="Caramel Cloud"><span>🍮</span></button>
-        <button class="flavor-dot" data-flavor="strawberry" aria-label="Strawberry Crush"><span>🍓</span></button>
-        <button class="flavor-dot" data-flavor="mango" aria-label="Mango Sunrise"><span>🥭</span></button>
-        <button class="flavor-dot" data-flavor="berry" aria-label="Berry Dream"><span>🫐</span></button>
-        <button class="flavor-dot" data-flavor="mocha" aria-label="Midnight Mocha"><span>☕</span></button>
-      </div>
-      <div class="hero-bottom-note">GOOD THINGS TAKE A LITTLE WHISK.</div>
-    </section>
-
-    <section class="menu-section" id="menu">
-      <div class="section-top"><div><p class="eyebrow dark-eyebrow">A LITTLE SOMETHING FOR EVERY MOOD</p><h2>THE MENU<span>.</span></h2></div><p>Six little reasons to slow down.<br>Find the one that feels like you.</p></div>
-      <div class="menu-filters" role="group" aria-label="Filter menu"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="matcha">MATCHA</button><button class="filter" data-filter="coffee">COFFEE</button><button class="filter" data-filter="fruit">FRUITY</button></div>
-      <div class="menu-grid" id="menuGrid">
-        <article class="menu-card card-matcha" data-category="matcha" data-flavor="matcha"><div class="card-art"><span class="card-number">01</span><span class="card-ingredient">✦</span><div class="mini-cup">F</div><span class="background-word">MATCHA</span></div><div class="card-info"><div><h3>Matcha Ritual</h3><p>Earthy, creamy, quietly perfect.</p></div><strong>$6.25</strong></div><button class="card-add" data-order="matcha">MAKE IT YOURS <span>↗</span></button></article>
-        <article class="menu-card card-caramel" data-category="coffee" data-flavor="caramel"><div class="card-art"><span class="card-number">02</span><span class="card-ingredient">✧</span><div class="mini-cup">F</div><span class="background-word">CARAMEL</span></div><div class="card-info"><div><h3>Caramel Cloud</h3><p>Sweet meets bold, every time.</p></div><strong>$6.50</strong></div><button class="card-add" data-order="caramel">MAKE IT YOURS <span>↗</span></button></article>
-        <article class="menu-card card-strawberry" data-category="fruit" data-flavor="strawberry"><div class="card-art"><span class="card-number">03</span><span class="card-ingredient">✿</span><div class="mini-cup">F</div><span class="background-word">FRESH</span></div><div class="card-info"><div><h3>Strawberry Crush</h3><p>Fresh, playful, full of sunshine.</p></div><strong>$6.75</strong></div><button class="card-add" data-order="strawberry">MAKE IT YOURS <span>↗</span></button></article>
-        <article class="menu-card card-mango" data-category="fruit" data-flavor="mango"><div class="card-art"><span class="card-number">04</span><span class="card-ingredient">✦</span><div class="mini-cup">F</div><span class="background-word">MANGO</span></div><div class="card-info"><div><h3>Mango Sunrise</h3><p>Golden hour in your hands.</p></div><strong>$6.50</strong></div><button class="card-add" data-order="mango">MAKE IT YOURS <span>↗</span></button></article>
-        <article class="menu-card card-berry" data-category="fruit" data-flavor="berry"><div class="card-art"><span class="card-number">05</span><span class="card-ingredient">✧</span><div class="mini-cup">F</div><span class="background-word">BERRY</span></div><div class="card-info"><div><h3>Berry Dream</h3><p>A little tart, a little dreamy.</p></div><strong>$6.50</strong></div><button class="card-add" data-order="berry">MAKE IT YOURS <span>↗</span></button></article>
-        <article class="menu-card card-mocha" data-category="coffee" data-flavor="mocha"><div class="card-art"><span class="card-number">06</span><span class="card-ingredient">✦</span><div class="mini-cup">F</div><span class="background-word">MOCHA</span></div><div class="card-info"><div><h3>Midnight Mocha</h3><p>Dark, rich, unapologetic.</p></div><strong>$6.75</strong></div><button class="card-add" data-order="mocha">MAKE IT YOURS <span>↗</span></button></article>
-      </div>
-    </section>
-
-    <section class="story-section" id="story">
-      <div class="story-kicker">OUR LITTLE PHILOSOPHY <span>✳</span></div>
-      <div class="story-layout">
-        <div class="story-title"><p>NOT JUST A DRINK.<br><em>A LITTLE DAILY RITUAL.</em></p><div class="story-stamp">SLOW<br>DOWN<br>♥</div></div>
-        <div class="story-copy"><p class="story-lead">We started with one rule: <em>nothing from a pump bottle.</em></p><p>Every sauce, cream and syrup at FROTH is made behind the bar each morning, so the cup in your hands tastes like it was built for you. Because it was.</p><a href="#menu" class="story-link">A LITTLE MORE ABOUT US ↗</a></div>
-      </div>
-      <div class="stats-row"><div><strong>6</strong><span>thoughtfully made<br>signature drinks</span></div><div><strong>4</strong><span>ingredients we make<br>fresh every day</span></div><div><strong>90</strong><span>seconds between<br>you and your ritual</span></div></div>
-      <div class="giant-word">FROTH<span>®</span></div>
-    </section>
-  </main>
-
-  <footer id="footer">
-    <div class="footer-top"><a class="brand footer-brand" href="#home">♥ FROTH</a><p>GOOD DRINKS.<br>GOOD DAYS.</p><a class="back-top" href="#home">BACK TO TOP ↑</a></div>
-    <div class="footer-bottom"><div><small>COME SAY HELLO</small><p>123 Something Street<br>Your City, 00000</p></div><div><small>OPENING HOURS</small><p>MON — FRI&nbsp;&nbsp; 8AM — 6PM<br>SAT — SUN&nbsp;&nbsp; 9AM — 5PM</p></div><div><small>FOLLOW THE FEELING</small><p><a href="#footer">INSTAGRAM ↗</a><br><a href="#footer">TIKTOK ↗</a></p></div><div class="copyright">© FROTH 2025<br>MADE WITH A LITTLE LOVE.</div></div>
-  </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="logo" href="#home">‹ FROTH</a><nav><a class="active" href="#home">Home</a><a href="#home">Our Drinks</a><a href="#menu">Menu</a><a href="#story">Our Story</a></nav><div class="head-actions"><button class="search">⌕</button><button class="order" id="orderNow">Order now <b id="bagCount">0</b></button></div></header>
+<main>
+<section class="hero flavor-matcha" id="home">
+ <div class="watermark" id="watermark">MATCHA</div>
+ <div class="hero-copy"><div class="eyebrow"><b>01</b><i></i> ICED MATCHA LATTE</div><h1 id="drinkName">Matcha Ritual</h1><h2 id="tagline">FIND YOUR GREEN MOMENT.</h2><p id="description">Ceremonial-grade Uji matcha whisked to a silky foam, poured over cold milk and crowned with matcha cream.</p><div class="chips"><span>CEREMONIAL MATCHA</span><span>SILKY MILK</span><span>HAND WHISKED</span></div><div class="price"><small>FROM</small><strong id="basePrice">$6.25</strong></div></div>
+ <div class="drink-stage"><div class="floating leaf">✦</div><div class="floating ice">◇</div><div class="floating leaf2">✦</div><img id="drinkImage" src="assets/matcha.png" alt="Matcha Ritual drink"><div class="splatter"></div><div class="stage-caption">CRAFTED FRESH · EVERY SINGLE TIME</div></div>
+ <aside class="customizer"><h3>MAKE IT YOURS</h3>
+  <div class="control"><label>SIZE</label><div class="choices" id="sizes"><button data-value="S" data-price="0">S<small>12 oz</small></button><button class="chosen" data-value="M" data-price=".50">M<small>16 oz</small></button><button data-value="L" data-price="1" >L<small>20 oz</small></button></div></div>
+  <div class="control"><label>MILK</label><div class="choices milk" id="milks"><button class="chosen" data-value="Whole">Whole</button><button data-value="Oat" data-price=".60">Oat<small>+$0.60</small></button><button data-value="Almond" data-price=".60">Almond<small>+$0.60</small></button><button data-value="Coconut" data-price=".60">Coconut<small>+$0.60</small></button></div></div>
+  <div class="control"><label>SWEETNESS</label><div class="choices four" id="sweet"><button data-value="0%">0%</button><button data-value="25%">25%</button><button class="chosen" data-value="50%">50%</button><button data-value="100%">100%</button></div></div>
+  <div class="control"><label>ICE</label><div class="choices three" id="ice"><button data-value="Light">Light</button><button class="chosen" data-value="Regular">Regular</button><button data-value="Extra">Extra</button></div></div>
+  <div class="control addons"><label>ADD-ONS</label><label class="check"><span><input type="checkbox" data-price=".80"> Extra shot</span><b>+$0.80</b></label><label class="check"><span><input type="checkbox" data-price=".90"> Sweet cold foam</span><b>+$0.90</b></label><label class="check"><span><input type="checkbox" data-price=".70"> Brown-sugar pearls</span><b>+$0.70</b></label></div>
+  <div class="buy-row"><div class="quantity"><button id="minus">−</button><b id="qty">1</b><button id="plus">+</button></div><button class="add" id="add">ADD <strong id="total">$7.00</strong></button></div>
+ </aside>
+ <div class="flavor-nav"><button class="arrow" id="prev">‹</button><div id="flavors">
+  <button class="flavor active" data-id="matcha"><img src="assets/matcha.png" alt=""><span>Matcha</span></button><button class="flavor" data-id="caramel"><img src="assets/caramel.png" alt=""><span>Caramel</span></button><button class="flavor" data-id="strawberry"><img src="assets/strawberry.png" alt=""><span>Strawberry</span></button><button class="flavor" data-id="mango"><img src="assets/mango.png" alt=""><span>Mango</span></button><button class="flavor" data-id="berry"><img src="assets/berry.png" alt=""><span>Berry</span></button><button class="flavor" data-id="mocha"><img src="assets/mocha.png" alt=""><span>Mocha</span></button>
+ </div><button class="arrow" id="next">›</button></div><div class="progress"><b id="slideNo">01</b><i></i>06 <span>DRAG TO EXPLORE</span></div>
+</section>
+<section class="menu-section" id="menu"><div class="menu-heading"><h2>MENU</h2><div class="filters"><button class="active" data-filter="all">ALL</button><button data-filter="matcha">MATCHA</button><button data-filter="coffee">COFFEE</button><button data-filter="fruit">FRUITY</button></div></div>
+<div class="menu-grid">
+ <article class="menu-card matcha-card" data-category="matcha"><div class="menu-word">MATCHA</div><img src="assets/matcha.png" alt=""><div class="menu-meta"><div><h3>Matcha Ritual</h3><p>Find your green moment.</p></div><b>$6.25</b></div><button data-pick="matcha">MAKE IT YOURS ↗</button></article>
+ <article class="menu-card caramel-card" data-category="coffee"><div class="menu-word">CARAMEL</div><img src="assets/caramel.png" alt=""><div class="menu-meta"><div><h3>Caramel Cloud</h3><p>Sweet meets bold.</p></div><b>$6.50</b></div><button data-pick="caramel">MAKE IT YOURS ↗</button></article>
+ <article class="menu-card strawberry-card" data-category="fruit"><div class="menu-word">STRAWBERRY</div><img src="assets/strawberry.png" alt=""><div class="menu-meta"><div><h3>Strawberry Crush</h3><p>Fall for the flavour.</p></div><b>$6.75</b></div><button data-pick="strawberry">MAKE IT YOURS ↗</button></article>
+ <article class="menu-card mango-card" data-category="fruit"><div class="menu-word">MANGO</div><img src="assets/mango.png" alt=""><div class="menu-meta"><div><h3>Mango Sunrise</h3><p>Golden hour, in a cup.</p></div><b>$6.50</b></div><button data-pick="mango">MAKE IT YOURS ↗</button></article>
+ <article class="menu-card berry-card" data-category="fruit"><div class="menu-word">BERRY</div><img src="assets/berry.png" alt=""><div class="menu-meta"><div><h3>Berry Dream</h3><p>Skip into something dreamy.</p></div><b>$6.50</b></div><button data-pick="berry">MAKE IT YOURS ↗</button></article>
+ <article class="menu-card mocha-card" data-category="coffee"><div class="menu-word">MOCHA</div><img src="assets/mocha.png" alt=""><div class="menu-meta"><div><h3>Midnight Mocha</h3><p>Dark, rich, unapologetic.</p></div><b>$6.75</b></div><button data-pick="mocha">MAKE IT YOURS ↗</button></article>
+</div></section>
+<section class="story" id="story"><p class="story-kicker">OUR LITTLE PHILOSOPHY</p><div class="story-main"><h2>We started with one rule: <em>nothing from a pump bottle.</em></h2><p>Every sauce, cream and syrup at FROTH is made behind the bar each morning, so the cup in your hands tastes like it was built for you. Because it was.</p></div><div class="stats"><div><b>6</b><span>SIGNATURE<br>DRINKS</span></div><div><b>4</b><span>FRESH DAILY<br>INGREDIENTS</span></div><div><b>90</b><span>SECONDS TO<br>YOUR RITUAL</span></div></div><div class="giant-logo">FROTH</div></section>
+</main><footer><b>FROTH</b><span>GOOD DRINKS. GOOD DAYS.</span><small>© FROTH · MADE WITH A LITTLE LOVE.</small></footer><div class="toast" id="toast"></div><script src="script.js"></script></body></html>
