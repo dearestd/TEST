@@ -97,6 +97,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   html,body{height:auto}
   body{overflow-x:hidden;overflow-y:auto}
   .hero{width:auto;height:auto;min-height:100svh;display:flex;flex-direction:column;padding:0 calc(22*var(--m)) calc(28*var(--m));overflow:visible}
+  .hero>*:not(.bg):not(.logo):not(.icons){position:relative;z-index:1;left:auto;top:auto;bottom:auto;width:auto}
+  .links{transform:none}
+  .logo,.icons{z-index:2}
   .logo{left:calc(18*var(--m));top:calc(12*var(--m));width:calc(118*var(--m));height:calc(58*var(--m))}
   .icons{right:calc(18*var(--m));top:calc(22*var(--m));gap:calc(10*var(--m))}
   .ic{width:max(32px,calc(38*var(--m)));height:max(32px,calc(38*var(--m)))}
