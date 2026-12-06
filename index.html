@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Berrywell — Berry Bowl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Manrope:wght@200..800&family=Kaushan+Script&display=swap">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --c:#C8577A; --accent:#FFD3DF; --ink:#fff; --sheet:none;
+  --m:min(calc(100vw / 430), calc(100svh / 760));
+  --u:min(calc(100vw / 1440), calc(100svh / 900));
+  --f:var(--u);
+}
+html,body{margin:0;height:100%}
+body{background:var(--c);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+.hero{position:relative;width:100vw;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none}
+.bg{position:absolute;inset:0;background:var(--bc)}
+#bgB{opacity:0}
+.bg::after{content:"";position:absolute;width:calc(760*var(--f));height:calc(620*var(--f));left:calc(50% - 420*var(--f));top:calc(50% - 320*var(--f));
+  background:radial-gradient(ellipse closest-side,color-mix(in srgb,#fff 16%,var(--bc)) 0%,color-mix(in srgb,#fff 7%,var(--bc)) 38%,transparent 72%)}
+
+/* logo */
+.logo{position:absolute;left:calc(58*var(--u));top:calc(26*var(--u));width:calc(170*var(--u));height:calc(82*var(--u));display:block}
+.logo svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* nav */
+.links{position:absolute;left:calc(50% - 3*var(--u));top:calc(63*var(--u));transform:translate(-50%,-50%);display:flex;gap:calc(46*var(--u));margin:0;padding:0;list-style:none;
+  font:500 max(12px,calc(17.5*var(--u)))/1 "Manrope",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.links a{display:block;padding:4px 0;min-width:24px;min-height:24px;text-align:center}
+
+/* icons */
+.icons{position:absolute;right:calc(65*var(--u));top:calc(43*var(--u));display:flex;gap:calc(15*var(--u))}
+.ic{position:relative;width:max(28px,calc(42*var(--u)));height:max(28px,calc(42*var(--u)));border-radius:50%;display:grid;place-items:center}
+.ic svg{width:44%;height:44%;display:block}
+.ic.user{background:color-mix(in srgb,#3a0a1c 42%,var(--c))}
+.ic.cart{background:#fff;color:color-mix(in srgb,#000 12%,var(--c))}
+.badge{position:absolute;right:-2%;top:-2%;min-width:max(15px,calc(15*var(--u)));height:max(15px,calc(15*var(--u)));padding:0 3px;border-radius:99px;background:#E8333F;color:#fff;
+  font:700 max(11px,calc(10*var(--u)))/1 "Manrope",sans-serif;display:grid;place-items:center}
+
+/* stage */
+.stage{display:contents}
+.bloom{position:absolute;left:calc(50% - 463*var(--f));top:calc(50% - 425*var(--f));width:calc(840*var(--f));height:calc(840*var(--f));border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,#fff 32%,var(--c)) 0%,color-mix(in srgb,#fff 22%,var(--c)) 45%,transparent 70%);
+  filter:blur(calc(30*var(--f)));opacity:0;pointer-events:none}
+.frame{position:absolute;left:calc(50% - 720*var(--f));top:calc(50% - 450*var(--f));width:calc(1440*var(--f));height:calc(900*var(--f));pointer-events:none}
+.w{position:absolute;z-index:1;left:calc(301*var(--f));top:calc(150*var(--f));font-family:"League Gothic","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;color:#fff;
+  line-height:.78;white-space:nowrap;letter-spacing:calc(-3*var(--f));font-size:calc(276*var(--f))}
+.w i{display:inline-block;font-style:normal;transform-origin:0 50%;transform:scaleX(.835)}
+.w2{left:calc(733*var(--f));top:calc(392*var(--f));font-size:calc(303*var(--f));z-index:3}
+.prods{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bowl{position:absolute;background-image:var(--sheet);background-repeat:no-repeat;background-size:389.33% auto;visibility:hidden;will-change:transform;
+  filter:drop-shadow(0 calc(22*var(--f)) calc(26*var(--f)) rgba(40,10,30,.26))}
+.bowl.on{visibility:visible}
+.bowl.big{left:calc(318*var(--f));top:calc(282*var(--f));width:calc(455*var(--f));height:calc(445*var(--f));z-index:2;transform:rotate(-12deg)}
+.bowl.small{left:calc(641*var(--f));top:calc(185*var(--f));width:calc(358*var(--f));height:calc(350*var(--f));z-index:1;transform:rotate(-8deg)}
+.big.s0{background-position:6.30% 13.19%}
+.big.s1{background-position:49.62% 13.32%}
+.big.s2{background-position:93.09% 13.32%}
+.small.s0{background-position:6.68% 87.50%}
+.small.s1{background-position:49.46% 87.50%}
+.small.s2{background-position:93.01% 87.77%}
+
+/* lower */
+.lower{display:contents}
+.para{position:absolute;left:calc(58*var(--u));top:calc(156*var(--u));width:calc(226*var(--u));margin:0;font:500 max(11px,calc(14*var(--u)))/1.33 "Manrope",sans-serif;color:var(--accent)}
+.info{position:absolute;left:calc(100vw - 320*var(--u));bottom:calc(68*var(--u));width:calc(290*var(--u))}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:32px;font:500 max(11px,calc(11*var(--u)))/1 "Manrope",sans-serif;opacity:.92;margin:-6px 0 calc(12*var(--u) - 6px)}
+.name{margin:0;font:500 max(20px,calc(38*var(--u)))/1.13 "Manrope",sans-serif;letter-spacing:-.02em}
+.name span{display:block}
+.spec{margin:calc(12*var(--u)) 0 0;font:500 max(11px,calc(15.3*var(--u)))/1.2 "Manrope",sans-serif;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:calc(11*var(--u));margin-top:calc(14*var(--u))}
+.pill{display:inline-flex;align-items:center;min-height:24px;border:1px solid rgba(255,255,255,.75);border-radius:99px;padding:calc(6*var(--u)) calc(16*var(--u));font:500 max(11px,calc(14*var(--u)))/1 "Manrope",sans-serif}
+.buy{position:absolute;left:calc(64*var(--u));bottom:calc(73*var(--u));display:flex;align-items:center}
+.price{width:calc(188*var(--u));font:600 max(22px,calc(45*var(--u)))/1 "Manrope",sans-serif;letter-spacing:-.02em}
+.step{display:flex;align-items:center;gap:calc(27*var(--u))}
+.sb{width:max(24px,calc(27*var(--u)));height:max(24px,calc(27*var(--u)));border:1.5px solid rgba(255,255,255,.8);border-radius:calc(6*var(--u));display:grid;place-items:center}
+.sb svg{width:58%;height:58%;display:block}
+.qty{font:500 max(14px,calc(24*var(--u)))/1 "Manrope",sans-serif;min-width:1ch;text-align:center}
+.cta{margin-left:calc(51*var(--u));height:max(36px,calc(47*var(--u)));padding:0 calc(41*var(--u));border-radius:99px;background:#fff;
+  color:color-mix(in srgb,#000 14%,var(--c));font:600 max(13px,calc(17*var(--u)))/1 "Manrope",sans-serif;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cta:hover{transform:scale(1.04)}
+
+/* before the intro starts */
+.pre .logo,.pre .links,.pre .icons,.pre .para,.pre .info > *,.pre .buy > *,.pre .w,.pre .prods{opacity:0}
+
+/* stacked: phones, portrait tablets, short landscape */
+@media (max-width:820px), (orientation:portrait) and (max-aspect-ratio:100/115), (orientation:landscape) and (max-height:500px){
+  :root{--u:var(--m);--f:min(calc(100vw * .92 / 885), calc(100svh * .5 / 540))}
+  html,body{height:auto}
+  body{overflow-x:hidden;overflow-y:auto}
+  .hero{width:auto;height:auto;min-height:100svh;display:flex;flex-direction:column;padding:0 calc(22*var(--m)) calc(28*var(--m));overflow:visible}
+  .logo{left:calc(18*var(--m));top:calc(12*var(--m));width:calc(118*var(--m));height:calc(58*var(--m))}
+  .icons{right:calc(18*var(--m));top:calc(22*var(--m));gap:calc(10*var(--m))}
+  .ic{width:max(32px,calc(38*var(--m)));height:max(32px,calc(38*var(--m)))}
+  .links{position:static;transform:none;margin-top:calc(80*var(--m));justify-content:center;gap:calc(20*var(--m));font-size:max(12px,calc(14*var(--m)))}
+  .stage{display:block;position:relative;height:calc(595*var(--f));margin:calc(8*var(--m)) calc(-22*var(--m)) 0;overflow:hidden}
+  .frame{left:calc(50% - 745*var(--f));top:calc(-150*var(--f))}
+  .bloom{left:calc(50% - 68*var(--f) - 420*var(--f));top:calc(295*var(--f) - 420*var(--f))}
+  .lower{display:flex;flex-direction:column}
+  .info{position:static;order:1;width:auto}
+  .name{font-size:max(22px,calc(32*var(--m)))}
+  .name span{display:inline}
+  .buy{position:static;order:2;margin-top:calc(20*var(--m));flex-wrap:wrap;row-gap:12px}
+  .price{width:auto;font-size:max(22px,calc(34*var(--m)));margin-right:calc(26*var(--m))}
+  .cta{margin-left:auto}
+  .para{position:static;order:3;width:auto;max-width:34em;margin-top:calc(16*var(--m));font-size:max(12px,calc(13.5*var(--m)))}
+}
+/* short landscape phones */
+@media (orientation:landscape) and (max-height:500px){
+  :root{--m:min(calc(100vw / 900), calc(100svh / 400));--f:min(calc(100vw * .62 / 885), calc(100svh * .78 / 540))}
+  .links{margin-top:calc(22*var(--m))}
+  .stage{height:calc(590*var(--f))}
+  .lower{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:calc(24*var(--m))}
+  .info{grid-column:1;grid-row:1}
+  .buy{grid-column:2;grid-row:1;margin-top:0}
+  .para{grid-column:1 / -1;grid-row:2}
+}
+</style>
+</head>
+<body>
+<main class="hero" id="hero">
+  <div class="bg" id="bgA"></div>
+  <div class="bg" id="bgB"></div>
+
+  <a class="logo" href="#" aria-label="Berrywell home" id="logo">
+    <svg viewBox="0 0 170 82" overflow="visible">
+      <path d="M18 22 L11 15 M33 13 L31 4 M52 12 L56 3 M70 17 L78 10 M108 72 L101 79 M128 70 L131 79 M147 64 L155 70"
+            stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <text id="brandText" x="4" y="58" font-family="Kaushan Script, cursive" font-size="40" fill="#fff" transform="rotate(-5 80 50)">Berrywell</text>
+    </svg>
+  </a>
+
+  <nav class="links" id="nav" aria-label="Main"></nav>
+
+  <div class="icons">
+    <button class="ic user" aria-label="Account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>
+      </svg>
+    </button>
+    <button class="ic cart" aria-label="Basket, 2 items">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 9h17l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3z"/>
+        <path d="M8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4"/>
+      </svg>
+      <span class="badge">2</span>
+    </button>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="bloom" id="bloom"></div>
+    <div class="frame" id="frame">
+      <div class="w w1" id="w1"><i id="wl"></i></div>
+      <div class="prods">
+        <div class="bowl small s0 on" role="img"></div>
+        <div class="bowl big s0 on" role="img"></div>
+        <div class="bowl small s1" role="img"></div>
+        <div class="bowl big s1" role="img"></div>
+        <div class="bowl small s2" role="img"></div>
+        <div class="bowl big s2" role="img"></div>
+      </div>
+      <div class="w w2" id="w2"><i id="wr"></i></div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <p class="para" id="para"></p>
+    <div class="info" id="info">
+      <a class="back" href="#" id="back"></a>
+      <h1 class="name"><span id="prod"></span> <span id="flav"></span></h1>
+      <p class="spec" id="spec"></p>
+      <div class="pills" id="pills"></div>
+    </div>
+    <div class="buy" id="buy">
+      <span class="price" id="price"></span>
+      <div class="step">
+        <button class="sb" id="minus" aria-label="Fewer">
+          <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h8"/></svg>
+        </button>
+        <span class="qty" id="qty" aria-live="polite">2</span>
+        <button class="sb" id="plus" aria-label="More">
+          <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h8M8 4v8"/></svg>
+        </button>
+      </div>
+      <button class="cta" id="cta"></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- content from config (+ edits saved by edit.html) ---------- */
+  const cfg = (function(){
+    const d = window.BW_DEFAULTS;
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem('berrywell-config')); } catch(e) {}
+    if (!s) return d;
+    return Object.assign({}, d, s, {
+      slides: d.slides.map((x, i) => Object.assign({}, x, (s.slides && s.slides[i]) || {}))
+    });
+  })();
+  const SL = cfg.slides;
+
+  document.title = cfg.brand + " — " + cfg.product.replace(/\s*\/\s*$/, "");
+  $('brandText').textContent = cfg.brand;
+  $('logo').setAttribute('aria-label', cfg.brand + ' home');
+  $('wl').textContent = cfg.wordL;
+  $('wr').textContent = cfg.wordR;
+  $('para').textContent = cfg.paragraph;
+  $('prod').textContent = cfg.product;
+  $('flav').textContent = SL[0].flavour;
+  $('spec').textContent = cfg.spec;
+  $('price').textContent = cfg.price;
+  $('cta').textContent = cfg.buy;
+  $('back').textContent = cfg.back;
+  cfg.pills.forEach(p => { const s = document.createElement('span'); s.className = 'pill'; s.textContent = p; $('pills').appendChild(s); });
+  cfg.nav.forEach(n => { const a = document.createElement('a'); a.href = '#'; a.textContent = n; $('nav').appendChild(a); });
+
+  root.style.setProperty('--sheet', 'url("' + cfg.sheet + '")');
+  root.style.setProperty('--c', SL[0].bg);
+  root.style.setProperty('--accent', SL[0].accent);
+  const bgA = $('bgA'), bgB = $('bgB');
+  bgA.style.setProperty('--bc', SL[0].bg);
+  bgB.style.setProperty('--bc', SL[1].bg);
+
+  const sm = [0,1,2].map(i => document.querySelector('.bowl.small.s' + i));
+  const bg = [0,1,2].map(i => document.querySelector('.bowl.big.s' + i));
+  [0,1,2].forEach(i => { sm[i].setAttribute('aria-label', SL[i].bowl); bg[i].setAttribute('aria-label', SL[i].bowl); });
+
+  const frame = $('frame'), w1 = $('w1'), w2 = $('w2'), bloom = $('bloom');
+  const hero = $('hero'), icons = document.querySelector('.icons');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const stacked = matchMedia('(max-width: 820px), (orientation: portrait) and (max-aspect-ratio: 100/115), (orientation: landscape) and (max-height: 500px)');
+
+  /* ---------- motion helpers ---------- */
+  // exponential ease-out that lands exactly on 0 at T (seconds)
+  const decay = (k, T) => t => (Math.exp(-k*t) - Math.exp(-k*T)) / (1 - Math.exp(-k*T));
+  // sampled curve: keyframe every 20 ms; fn(seconds, progress) -> keyframe properties
+  function sample(ms, fn){
+    const n = Math.ceil(ms / 20), out = [];
+    for (let i = 0; i <= n; i++){
+      const t = Math.min(i * 20, ms);
+      out.push(Object.assign({ offset: t / ms }, fn(t / 1000, t / ms)));
+    }
+    return out;
+  }
+  let anims = [];
+  function anim(el, kf, opts){
+    const a = el.animate(kf, Object.assign({ fill: 'backwards' }, opts));
+    anims.push(a);
+    return a;
+  }
+  const fade = (el, delay, dur, y) => anim(el,
+    [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'translateY(0px)' }],
+    { delay, duration: dur, easing: 'cubic-bezier(.2,.75,.25,1)' });
+
+  /* ---------- load sequence (§8) ---------- */
+  function intro(){
+    root.classList.remove('pre');
+    const F = frame.getBoundingClientRect().width / 1440;
+
+    anim(bloom, [{ opacity: 1, transform: 'scale(1.06)' }, { opacity: 0, transform: 'scale(0.86)' }],
+      { delay: 0, duration: 260, easing: 'cubic-bezier(.3,.6,.3,1)' });
+    anim($('logo'), [{ opacity: 0 }, { opacity: 1 }], { delay: 167, duration: 300, easing: 'ease-out' });
+    [...$('nav').children].forEach((a, i) => fade(a, 233 + 67*i, 350, 6));
+
+    const slow = decay(4.6, 0.9);
+    const lr = decay(5.5, 1.0);
+    const r1 = w1.getBoundingClientRect(), r2 = w2.getBoundingClientRect();
+    const x1 = -r1.right - 4, x2 = innerWidth - r2.left + 4;
+    anim(w1, sample(1000, s => ({ transform: `translateX(${x1 * lr(s)}px)` })), { delay: 233, duration: 1000 });
+    anim(w2, sample(1000, s => ({ transform: `translateX(${x2 * lr(s)}px)` })), { delay: 300, duration: 1000 });
+
+    // small bowl (back) rises from below
+    const ys = sm[0].getBoundingClientRect().top;
+    const ys0 = innerHeight - ys + 10, Ls = 160 * F;
+    anim(sm[0], sample(900, s => {
+      const k = slow(s);
+      const y = (ys0 - Ls) * Math.exp(-14*s) + Ls * k;
+      return { transform: `translate(${53*F*k}px, ${y}px) rotate(${-8 + 6*k}deg)` };
+    }), { delay: 400, duration: 900 });
+
+    // big bowl (front) rises from below
+    const yb = bg[0].getBoundingClientRect().top;
+    const yb0 = innerHeight - yb + 10, Lb = 60 * F;
+    anim(bg[0], sample(900, s => {
+      const k = slow(s);
+      const y = (yb0 - Lb) * Math.exp(-14*s) + Lb * k;
+      return { transform: `translate(${-25*F*k}px, ${y}px) rotate(${-12 - 8*k}deg)` };
+    }), { delay: 430, duration: 900 });
+
+    fade($('para'), 567, 420, 8);
+    [...icons.children].forEach((b, i) => fade(b, 700 + 67*i, 320, 6));
+    fade($('back'), 733, 420, 14);
+    fade(document.querySelector('.name'), 733, 420, 14);
+    fade($('spec'), 867, 420, 14);
+    fade($('price'), 933, 420, 14);
+    fade($('pills'), 967, 420, 14);
+    fade(document.querySelector('.step'), 1033, 420, 14);
+    fade($('cta'), 1100, 420, 14);
+
+    setTimeout(scheduleNext, 1600);
+  }
+
+  /* ---------- slide change (§9) ---------- */
+  let idx = 0, busy = false, pend = null, doneT = 0, colT = 0, autoT = 0;
+
+  function finish(){
+    if (!busy) return;
+    clearTimeout(doneT); clearTimeout(colT);
+    anims.forEach(a => a.cancel()); anims = [];
+    const { cur, nxt } = pend;
+    sm[cur].classList.remove('on'); bg[cur].classList.remove('on');
+    bgA.style.setProperty('--bc', SL[nxt].bg);
+    root.style.setProperty('--c', SL[nxt].bg);
+    root.style.setProperty('--accent', SL[nxt].accent);
+    $('flav').textContent = SL[nxt].flavour;
+    idx = nxt; busy = false; pend = null;
+  }
+
+  function go(dir){
+    if (busy) finish();
+    clearTimeout(autoT);
+    const F = frame.getBoundingClientRect().width / 1440;
+    const cur = idx, nxt = (idx + dir + 3) % 3;
+    pend = { cur, nxt }; busy = true;
+
+    // old pair leaves: small first, big 15 ms later
+    [
+      { el: sm[cur], side: -50, rest: -8, tilt: -8, delay: 0 },
+      { el: bg[cur], side: 15,  rest: -12, tilt: 10, delay: 15 }
+    ].forEach(o => {
+      const r = o.el.getBoundingClientRect();
+      const out = dir > 0 ? -(r.bottom + 40) : (innerHeight - r.top + 40);
+      anim(o.el, sample(280, s => {
+        const p = s / 0.28, q = Math.pow(p, 1.5);
+        return { transform: `translate(${o.side*F*q}px, ${out*q}px) rotate(${o.rest + o.tilt*p}deg)` };
+      }), { delay: o.delay, duration: 280, fill: 'forwards' });
+    });
+
+    // new pair arrives with one decelerating glide
+    const e = decay(7.5, 0.75);
+    [
+      { el: sm[nxt], x: 53,  rest: -8,  dr: 6,  delay: 120 },
+      { el: bg[nxt], x: -25, rest: -12, dr: -8, delay: 150 }
+    ].forEach(o => {
+      o.el.classList.add('on');
+      const r = o.el.getBoundingClientRect();
+      const y0 = dir > 0 ? innerHeight - r.top + 10 : -(r.bottom + 10);
+      anim(o.el, sample(750, s => {
+        const k = e(s);
+        return { transform: `translate(${o.x*F*k}px, ${y0*k}px) rotate(${o.rest + o.dr*k}deg)` };
+      }), { delay: o.delay, duration: 750 });
+    });
+
+    // background crossfade
+    bgB.style.setProperty('--bc', SL[nxt].bg);
+    anims.push(bgB.animate([{ opacity: 0 }, { opacity: 1 }],
+      { delay: 470, duration: 230, easing: 'ease-in-out', fill: 'both' }));
+    colT = setTimeout(() => {
+      root.style.setProperty('--c', SL[nxt].bg);
+      root.style.setProperty('--accent', SL[nxt].accent);
+      $('flav').textContent = SL[nxt].flavour;
+    }, 470);
+
+    doneT = setTimeout(() => { finish(); scheduleNext(); }, 1030);
+  }
+
+  function scheduleNext(){
+    clearTimeout(autoT);
+    if (reduce.matches || document.hidden || busy || drag) return;
+    autoT = setTimeout(() => go(1), 2000);
+  }
+
+  /* ---------- interactions (§10) ---------- */
+  let drag = null;
+  hero.addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button')) return;
+    drag = { x: e.clientX, y: e.clientY };
+    clearTimeout(autoT);
+  });
+  function endDrag(e){
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 40){
+      const dir = Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+      go(dir);
+    } else scheduleNext();
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', () => { drag = null; scheduleNext(); });
+
+  let lastWheel = 0, lastStep = 0;
+  hero.addEventListener('wheel', e => {
+    if (stacked.matches) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(d) < 6) return;
+    const now = performance.now();
+    const quiet = now - lastWheel > 380;
+    lastWheel = now;
+    if (!(quiet || now - lastStep > 520)) return;
+    lastStep = now;
+    go(d > 0 ? 1 : -1);
+  }, { passive: false });
+
+  let qty = 2;
+  $('minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); $('qty').textContent = qty; });
+  $('plus').addEventListener('click', () => { qty = Math.min(9, qty + 1); $('qty').textContent = qty; });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(autoT); else scheduleNext();
+  });
+
+  /* ---------- start when fonts and product sheet are ready ---------- */
+  let started = false;
+  function start(){
+    if (started) return; started = true;
+    if (reduce.matches){ root.classList.remove('pre'); return; }
+    intro();
+  }
+  const sheet = new Image(); sheet.src = cfg.sheet;
+  Promise.all([
+    document.fonts.load('400 100px "League Gothic"'),
+    document.fonts.load('500 16px "Manrope"'),
+    document.fonts.load('600 16px "Manrope"'),
+    document.fonts.load('400 40px "Kaushan Script"'),
+    sheet.decode()
+  ]).catch(() => {}).finally(start);
+  setTimeout(start, 2500);
+  setTimeout(() => root.classList.remove('pre'), 5000);
+})();
+</script>
+</body>
+</html>

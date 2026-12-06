@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل محتوى Berrywell</title>
+<script src="config.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f6f3f5;color:#222}
+  header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #ddd;padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  header strong{margin-left:auto}
+  main{max-width:880px;margin:0 auto;padding:18px}
+  fieldset{background:#fff;border:1px solid #e2dbe0;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+  legend{font-weight:700;padding:0 6px}
+  label{display:block;font-size:14px;margin:10px 0 4px;color:#555}
+  input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:8px;font:inherit}
+  textarea{min-height:70px;resize:vertical}
+  input[type=color]{width:100%;height:40px;padding:2px;border:1px solid #ccc;border-radius:8px;background:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  button,.btn{padding:9px 14px;border-radius:8px;border:0;background:#8a2d55;color:#fff;cursor:pointer;font:inherit;display:inline-block}
+  button.ghost,.btn.ghost{background:#e9e4e8;color:#333}
+  #msg{font-size:14px;color:#0a7a3d}
+  a{color:#8a2d55}
+</style>
+</head>
+<body>
+<header>
+  <strong>تعديل محتوى الصفحة</strong>
+  <button id="save">حفظ</button>
+  <button class="ghost" id="reset">استعادة الافتراضي</button>
+  <button class="ghost" id="exp">تصدير JSON</button>
+  <label class="btn ghost" style="margin:0">استيراد JSON<input type="file" id="imp" accept="application/json" hidden></label>
+  <a href="index.html" target="_blank">فتح الصفحة ↗</a>
+  <span id="msg"></span>
+</header>
+<main id="form"></main>
+
+<script>
+(function(){
+  const KEY = 'berrywell-config';
+  const D = window.BW_DEFAULTS;
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const $ = id => document.getElementById(id);
+
+  function merge(s){
+    return Object.assign(clone(D), s, {
+      slides: D.slides.map((x, i) => Object.assign({}, x, (s.slides && s.slides[i]) || {}))
+    });
+  }
+  function load(){
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return merge(s); } catch(e) {}
+    return clone(D);
+  }
+
+  const TEXT = [
+    ['brand',     'اسم العلامة (الشعار)'],
+    ['wordL',     'الكلمة اليسرى الكبيرة'],
+    ['wordR',     'الكلمة اليمنى الكبيرة'],
+    ['paragraph', 'الفقرة التعريفية', 'ta'],
+    ['product',   'اسم المنتج (السطر الأول)'],
+    ['spec',      'المكونات'],
+    ['pills',     'الوسوم (مفصولة بفاصلة)', 'list'],
+    ['price',     'السعر'],
+    ['buy',       'نص زر الشراء'],
+    ['back',      'نص زر الرجوع'],
+    ['nav',       'روابط القائمة (مفصولة بفاصلة، 5 روابط)', 'list'],
+    ['sheet',     'رابط صورة الأوعية (ورقة المنتجات)', 'ta']
+  ];
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+  function build(c){
+    let h = '<fieldset><legend>النصوص العامة</legend>';
+    TEXT.forEach(([k, label, type]) => {
+      let v = c[k];
+      if (Array.isArray(v)) v = v.join(', ');
+      h += `<label for="f-${k}">${label}</label>`;
+      h += type === 'ta'
+        ? `<textarea id="f-${k}" data-k="${k}" ${type==='list'?'data-list="1"':''}>${esc(v)}</textarea>`
+        : `<input type="text" id="f-${k}" data-k="${k}" ${type==='list'?'data-list="1"':''} value="${esc(v)}">`;
+    });
+    h += '</fieldset>';
+
+    c.slides.forEach((s, i) => {
+      h += `<fieldset><legend>الشريحة ${i+1}</legend><div class="grid">`;
+      h += `<div><label>اسم النكهة</label><input type="text" data-k="slides.${i}.flavour" value="${esc(s.flavour)}"></div>`;
+      h += `<div><label>وصف الوعاء (للقارئ الآلي)</label><input type="text" data-k="slides.${i}.bowl" value="${esc(s.bowl)}"></div>`;
+      h += `<div><label>لون الخلفية</label><input type="color" data-k="slides.${i}.bg" value="${esc(s.bg)}"></div>`;
+      h += `<div><label>لون النص المميز للفقرة</label><input type="color" data-k="slides.${i}.accent" value="${esc(s.accent)}"></div>`;
+      h += `</div></fieldset>`;
+    });
+    $('form').innerHTML = h;
+  }
+
+  function setPath(o, path, v){
+    const p = path.split('.');
+    let c = o;
+    p.forEach((k, i) => {
+      if (i === p.length - 1) c[k] = v;
+      else {
+        if (c[k] === undefined) c[k] = /^\d+$/.test(p[i+1]) ? [] : {};
+        c = c[k];
+      }
+    });
+  }
+
+  function collect(){
+    const o = {};
+    document.querySelectorAll('[data-k]').forEach(el => {
+      let v = el.value;
+      if (el.dataset.list) v = v.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      setPath(o, el.dataset.k, v);
+    });
+    return o;
+  }
+
+  function flash(t){
+    const m = $('msg'); m.textContent = t;
+    clearTimeout(flash.t); flash.t = setTimeout(() => m.textContent = '', 3500);
+  }
+
+  let C = load();
+  build(C);
+
+  $('save').onclick = () => {
+    localStorage.setItem(KEY, JSON.stringify(collect()));
+    flash('تم الحفظ — افتح الصفحة لرؤية التغيير');
+  };
+  $('reset').onclick = () => {
+    if (!confirm('إعادة كل المحتوى للقيم الافتراضية؟')) return;
+    localStorage.removeItem(KEY);
+    C = clone(D); build(C);
+    flash('تمت الاستعادة');
+  };
+  $('exp').onclick = () => {
+    const blob = new Blob([JSON.stringify(collect(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'berrywell-config.json'; a.click();
+  };
+  $('imp').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => {
+      const s = JSON.parse(t);
+      C = merge(s); build(C);
+      localStorage.setItem(KEY, JSON.stringify(C));
+      flash('تم الاستيراد والحفظ');
+    }).catch(() => flash('ملف غير صالح'));
+  };
+})();
+</script>
+</body>
+</html>
