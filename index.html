@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أنظمة التشغيل المخصصة | شركة برمجيات</title>
+<meta name="description" content="نصمم ونطوّر أنظمة تشغيل مخصصة للمطاعم والكافيهات والفنادق والمحلات والعيادات والورش، تربط العمليات والبيانات في منظومة واحدة.">
+<meta name="theme-color" content="#0B1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --bg:#0B1220;
+  --surface:#0F1A2C;
+  --surface-2:#132238;
+  --line:#1F2E47;
+  --line-2:#2B3D5C;
+  --text:#E8EEF7;
+  --text-2:#B4C0D3;
+  --muted:#7F8DA6;
+  --accent:#2DD4BF;
+  --blue:#7DB6F7;
+  --wa:#25D366;
+  --r-lg:20px;
+  --r-md:14px;
+  --r-sm:10px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+/* ============ Base ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:Cairo,Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.75;color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button,a{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ Page frame ============ */
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:
+  radial-gradient(900px 500px at 75% 45%,#16305a40,transparent 70%),
+  var(--bg)}
+
+/* ============ Header ============ */
+.site-head{display:flex;justify-content:space-between;align-items:center;padding:22px 5%;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.brand-mark{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--accent);display:grid;place-items:center;flex:0 0 auto}
+.brand-mark::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.wa-link{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid #25d36655;font-weight:600;font-size:15px;transition:border-color .25s,background .25s}
+.wa-link:hover{border-color:var(--wa);background:#0f2a1d}
+.wa-link .dot{width:8px;height:8px;border-radius:50%;background:var(--wa)}
+.wa-link .num{direction:ltr;color:var(--text-2);font-weight:500}
+
+/* ============ Shell (two columns) ============ */
+.shell{
+  flex:1;display:grid;
+  grid-template-columns:minmax(300px,400px) minmax(0,1fr);
+  gap:clamp(32px,5vw,80px);
+  align-items:center;
+  padding:clamp(32px,5vh,56px) 5%;
+}
+
+/* ============ Info column ============ */
+.info{display:flex;flex-direction:column;gap:22px;min-width:0}
+.info h1{font-size:clamp(30px,3.1vw,46px);font-weight:800;line-height:1.3}
+.info .intro{color:var(--text-2);font-size:17px;line-height:1.9}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line-2);color:var(--text-2);font-size:14px;font-weight:600;background:var(--surface);transition:border-color .2s,color .2s,background .2s}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#0f2a2e}
+.chip.tour{border-style:dashed}
+.chip.tour[aria-pressed="true"]{border-style:solid}
+.status{font-size:13.5px;color:var(--muted);min-height:1.5em;margin-top:-6px}
+
+/* ============ Detail card ============ */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:0 20px 50px #00000059}
+.grab{display:none}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-kicker{display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.card h2{font-size:21px;font-weight:800;line-height:1.4}
+.close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--muted);flex:0 0 auto;transition:color .2s,border-color .2s}
+.close:hover{color:var(--text);border-color:var(--text-2)}
+.close svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.card-body{color:var(--text-2);font-size:15.5px;line-height:1.9;margin-top:12px;min-height:5.6em;transition:opacity .2s}
+.card-body.swap{opacity:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:#cfd8e6}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.steps{display:flex;gap:8px}
+.step{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--text-2);transition:border-color .2s,color .2s}
+.step:hover{border-color:var(--accent);color:var(--accent)}
+.step svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.call-btn{display:none;padding:11px 18px;border-radius:var(--r-sm);background:var(--wa);color:#04210f;font-weight:700;font-size:15px}
+.call-btn.show{display:inline-flex;align-items:center;gap:8px}
+.call-link{font-size:14px;color:var(--muted);direction:ltr}
+.call-link b{color:var(--text);font-weight:600}
+
+/* ============ Diagram column ============ */
+.diagram{
+  position:relative;justify-self:center;
+  width:min(640px,100%,calc(100vh - 170px));
+  aspect-ratio:1/1;
+  min-width:0;
+}
+.diagram::before,.diagram::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;
+}
+.diagram::before{width:82%;height:82%;border:1px dashed #2DD4BF26}
+.diagram::after{width:58%;height:58%;border:1px solid #7DB6F71a}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+.hub{
+  position:absolute;transform:translate(-50%,-50%);z-index:3;
+  width:152px;height:152px;border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#1B3556,#0D1A2E);
+  border:1px solid #2DD4BF66;
+  box-shadow:0 0 48px #2DD4BF24;
+  transition:box-shadow .35s,transform .35s var(--ease);
+}
+.hub:hover{transform:translate(-50%,-50%) scale(1.03);box-shadow:0 0 60px #2DD4BF40}
+.hub.active{box-shadow:0 0 64px #2DD4BF4a}
+.hub-text{text-align:center;font-weight:800;font-size:15.5px;line-height:1.5;padding:0 14px}
+.hub-text small{display:block;font-size:12px;color:var(--accent);font-weight:600;margin-bottom:2px}
+
+.node{
+  position:absolute;transform:translate(-50%,-50%);z-index:2;
+  width:172px;min-height:60px;
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:var(--r-md);
+  background:#0F1A2Ce6;border:1px solid var(--line);
+  text-align:start;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:border-color .3s,background .3s,box-shadow .3s,opacity .35s,filter .35s,transform .3s var(--ease);
+}
+.node:hover{transform:translate(-50%,-50%) translateY(-2px);border-color:#2DD4BF80}
+.node.active{border-color:var(--accent);background:var(--surface-2);box-shadow:0 0 0 1px #2DD4BF30,0 16px 36px #00000070}
+.node.dim{opacity:.3;filter:grayscale(.8)}
+.node.ref{border-style:dashed}
+.node.contact{border-color:#25D36660}
+.node.contact .ic{background:#25D36620;color:var(--wa)}
+.node.contact:hover,.node.contact.active{border-color:var(--wa)}
+.node .ic{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#2DD4BF14;color:var(--accent);display:grid;place-items:center}
+.node .ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.node .txt{min-width:0;display:flex;flex-direction:column;line-height:1.4}
+.node .k{font-size:12px;font-weight:600;color:var(--blue)}
+.node .t{font-size:15px;font-weight:700}
+.node.flash::after{content:"";position:absolute;inset:-4px;border-radius:16px;border:1px solid var(--accent);animation:flash 1s ease-out forwards;pointer-events:none}
+@keyframes flash{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.2)}}
+
+/* ============ Mobile sheet & FAB (hidden on desktop) ============ */
+.scrim,.fab{display:none}
+
+/* ============ Responsive: tablet & mobile ============ */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:28px;padding:28px 5% 120px;align-items:start}
+  .info{gap:18px}
+  .info .intro{font-size:16px}
+  .diagram{width:100%;max-width:none;aspect-ratio:auto;height:600px;justify-self:stretch}
+  .diagram::before,.diagram::after{display:none}
+  .hub{width:124px;height:124px}
+  .hub-text{font-size:13.5px}
+  .node{width:150px;min-height:54px;padding:10px 10px;gap:9px}
+  .node .ic{flex-basis:30px;width:30px;height:30px;border-radius:8px}
+  .node .ic svg{width:16px;height:16px}
+  .node .t{font-size:13.5px}
+  .node .k{font-size:11px}
+
+  .site-head{padding:16px 5%}
+  .brand{font-size:15px}
+  .brand-mark{width:30px;height:30px}
+  .wa-link{padding:8px 12px;font-size:13px}
+  .wa-link .num{display:none}
+
+  /* الشيت */
+  .card{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    max-height:72vh;overflow-y:auto;
+    border-radius:var(--r-lg) var(--r-lg) 0 0;
+    padding:10px 22px calc(22px + env(safe-area-inset-bottom,0px));
+    transform:translateY(105%);transition:transform .42s var(--ease);
+    box-shadow:0 -20px 50px #000a;
+  }
+  .card.open{transform:none}
+  .grab{display:block;width:44px;height:5px;border-radius:5px;background:var(--line-2);margin:4px auto 14px;touch-action:none;cursor:grab}
+  .scrim{display:block;position:fixed;inset:0;background:#00000080;opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .card-body{min-height:0}
+
+  .fab{display:inline-flex;align-items:center;gap:8px;position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;z-index:50;padding:12px 18px;border-radius:999px;background:var(--wa);color:#04210f;font-weight:800;font-size:15px;box-shadow:0 10px 28px #25d36655;transition:transform .35s var(--ease),opacity .35s}
+  .fab.hide{transform:translateY(160%);opacity:0}
+  .fab svg{width:20px;height:20px;fill:currentColor}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-head">
+    <a href="#" class="brand" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>أنظمة التشغيل المخصصة</span>
+    </a>
+    <a class="wa-link" href="https://wa.me/201508999341" target="_blank" rel="noopener">
+      <span class="dot" aria-hidden="true"></span>
+      <span>تواصل معنا</span>
+      <span class="num">01508999341</span>
+    </a>
+  </header>
+
+  <main class="shell">
+
+    <section class="info" aria-labelledby="h">
+      <h1 id="h">نبني أنظمة تشغيل تتحدث مع عملك بالبيانات</h1>
+      <p class="intro">نربط العمليات والبيانات في منظومة واحدة، مصممة وفق طريقة عمل كل جهة، من نقطة البيع حتى التقرير النهائي.</p>
+
+      <div class="filters" role="group" aria-label="تصفية الخدمات حسب نوع المكان">
+        <button class="chip" data-f="all" aria-pressed="true">كل الخدمات</button>
+        <button class="chip" data-f="food" aria-pressed="false">مطاعم وكافيهات</button>
+        <button class="chip" data-f="hotel" aria-pressed="false">فنادق ومنتجعات</button>
+        <button class="chip" data-f="retail" aria-pressed="false">محلات تجزئة</button>
+        <button class="chip" data-f="clinic" aria-pressed="false">عيادات وخدمات</button>
+        <button class="chip" data-f="workshop" aria-pressed="false">ورش ومخازن</button>
+        <button class="chip tour" id="tourBtn" aria-pressed="false">عرض سريع</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <article class="card" id="card" aria-live="polite">
+        <div class="grab" id="grab" aria-hidden="true"></div>
+        <div class="card-head">
+          <div>
+            <span class="card-kicker" id="cK"></span>
+            <h2 id="cT"></h2>
+          </div>
+          <button class="close" id="close" aria-label="إغلاق التفاصيل">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <p class="card-body" id="cB"></p>
+        <div class="tags" id="cG"></div>
+        <div class="card-foot">
+          <div class="steps">
+            <button class="step" id="prev" aria-label="الخدمة السابقة"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button class="step" id="next" aria-label="الخدمة التالية"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          </div>
+          <a class="call-btn" id="cWa" href="https://wa.me/201508999341" target="_blank" rel="noopener">راسلنا على واتساب</a>
+          <a class="call-link" id="cCall" href="tel:+201508999341">اتصل: <b>01508999341</b></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="diagram" id="diagram" aria-label="مخطط الخدمات">
+      <canvas id="flow" aria-hidden="true"></canvas>
+
+      <button class="hub" id="hub" aria-label="نظرة عامة على الشركة">
+        <span class="hub-text"><small>الشركة</small>أنظمة التشغيل المخصصة</span>
+      </button>
+
+      <button class="node" data-id="pos"><span class="ic" data-i="receipt"></span><span class="txt"><span class="k">خدمة</span><span class="t">أنظمة نقاط البيع</span></span></button>
+      <button class="node" data-id="prod"><span class="ic" data-i="layers"></span><span class="txt"><span class="k">خدمة</span><span class="t">أنظمة الإنتاج</span></span></button>
+      <button class="node" data-id="stock"><span class="ic" data-i="box"></span><span class="txt"><span class="k">خدمة</span><span class="t">المخزون والتكلفة</span></span></button>
+      <button class="node" data-id="rep"><span class="ic" data-i="chart"></span><span class="txt"><span class="k">خدمة</span><span class="t">التقارير والتقفيل</span></span></button>
+      <button class="node contact" data-id="contact"><span class="ic" data-i="chat"></span><span class="txt"><span class="k">تواصل</span><span class="t">راسلنا على واتساب</span></span></button>
+      <button class="node" data-id="train"><span class="ic" data-i="users"></span><span class="txt"><span class="k">خدمة</span><span class="t">التدريب والدعم</span></span></button>
+      <button class="node" data-id="tahlil"><span class="ic" data-i="search"></span><span class="txt"><span class="k">خدمة</span><span class="t">تحليل العمليات</span></span></button>
+      <button class="node ref" data-id="ref"><span class="ic" data-i="flag"></span><span class="txt"><span class="k">مشروع مرجعي</span><span class="t">From Dearest D</span></span></button>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<a class="fab" id="fab" href="https://wa.me/201508999341" target="_blank" rel="noopener" aria-label="راسلنا على واتساب">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7 3 .7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  <span>واتساب</span>
+</a>
+
+<span class="sr-only">أنظمة التشغيل المخصصة: أنظمة نقاط البيع، أنظمة الإنتاج، المخزون والتكلفة، التقارير والتقفيل، التدريب والدعم، ومشروع From Dearest D في الجونة. واتساب 01508999341.</span>
+
+<script>
+/* ================= البيانات ================= */
+const WA = '201508999341';
+const ICONS = {
+  search:  '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  layers:  '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  box:     '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+  chart:   '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  users:   '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11a3 3 0 1 0 0-6"/>',
+  flag:    '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+  chat:    '<path d="M4 5h16v11H9l-5 4z"/>'
+};
+const DATA = {
+  hub: { k:'الشركة', t:'أنظمة التشغيل المخصصة',
+    b:'نصمم أنظمة برمجية تربط العمليات والبيانات في منظومة واحدة، ونبنيها وفق طريقة عمل كل جهة لا العكس.',
+    tags:['مطاعم','كافيهات','فنادق','محلات','عيادات','ورش ومخازن'], cta:false },
+  tahlil: { k:'خدمة', t:'تحليل العمليات',
+    b:'توثيق طريقة العمل الحالية، وتحديد ما يحتاج إلى تبسيط أو أتمتة قبل بدء أي تطوير.',
+    tags:['توثيق الإجراءات','تحديد الأولويات'], cta:false },
+  pos: { k:'خدمة', t:'أنظمة نقاط البيع',
+    b:'شاشات بيع سريعة وواضحة، ترتبط بالمخزون والتقارير لحظياً، وتدعم الدفع بأكثر من طريقة.',
+    tags:['تسجيل الطلبات','إدارة الدفع'], cta:false },
+  prod: { k:'خدمة', t:'أنظمة الإنتاج والتشغيل',
+    b:'شاشات مخصصة لكل قسم، تعرض الطلبات وأوامر العمل لحظة وصولها، وتتابع حالتها حتى التسليم.',
+    tags:['شاشات المطبخ','أوامر العمل'], cta:false },
+  stock: { k:'خدمة', t:'المخزون والتكلفة',
+    b:'متابعة الكميات والموردين وفواتير الشراء، وحساب تكلفة كل صنف بدقة لتعرف ربحك الحقيقي.',
+    tags:['إدارة المخزون','حساب التكلفة'], cta:false },
+  rep: { k:'خدمة', t:'التقارير والتقفيل',
+    b:'تقارير يومية وشهرية واضحة، وإجراءات تقفيل منظمة لا تحتاج جهداً إضافياً من الفريق.',
+    tags:['تقارير يومية','تقفيل شهري'], cta:false },
+  train: { k:'خدمة', t:'التدريب والدعم الفني',
+    b:'تدريب الفريق على النظام، ومتابعة مستمرة بعد التشغيل، وتحديثات تتم حسب احتياج الجهة.',
+    tags:['تدريب الفريق','دعم مستمر'], cta:false },
+  ref: { k:'مشروع مرجعي', t:'From Dearest D، الجونة',
+    b:'نظام تشغيل متكامل لبراند في الجونة يجمع البيع والمطبخ والباريستا والمشتريات والتقارير، ويعمل حتى عند انقطاع الإنترنت.',
+    tags:['نقاط بيع','مطبخ وباريستا','مخزون','تقارير','عربي وإنجليزي'], cta:false },
+  contact: { k:'تواصل', t:'تحدّث معنا',
+    b:'أرسل لنا وصفاً مختصراً لطبيعة عملك، وسنتواصل معك لتحديد موعد للنقاش.',
+    tags:[], cta:true }
+};
+
+const SECTORS = {
+  all: null,
+  food:     ['pos','prod','stock','rep','ref'],
+  hotel:    ['tahlil','pos','stock','rep','train'],
+  retail:   ['pos','stock','rep','train'],
+  clinic:   ['tahlil','rep','train'],
+  workshop: ['tahlil','prod','stock','rep']
+};
+const SECTOR_NAMES = {
+  food:'المطاعم والكافيهات', hotel:'الفنادق والمنتجعات', retail:'محلات التجزئة',
+  clinic:'العيادات والخدمات', workshop:'الورش والمخازن'
+};
+
+/* ترتيب العقد: مع عقارب الساعة من أعلى (ديسكتوب) */
+const ORDER_WIDE = ['pos','prod','stock','rep','contact','train','tahlil','ref'];
+/* ترتيب الموبايل: بالتبادل يمين ويسار، من أعلى لأسفل */
+const ORDER_NARROW = ['tahlil','pos','prod','stock','rep','train','ref','contact'];
+
+/* ================= العناصر ================= */
+const diagram = document.getElementById('diagram');
+const canvas = document.getElementById('flow');
+const ctx = canvas.getContext('2d');
+const hubEl = document.getElementById('hub');
+const card = document.getElementById('card');
+const scrim = document.getElementById('scrim');
+const grab = document.getElementById('grab');
+const fab = document.getElementById('fab');
+const statusEl = document.getElementById('status');
+const tourBtn = document.getElementById('tourBtn');
+const cK = document.getElementById('cK'), cT = document.getElementById('cT');
+const cB = document.getElementById('cB'), cG = document.getElementById('cG');
+const cWa = document.getElementById('cWa'), cCall = document.getElementById('cCall');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(pointer:fine)').matches;
+const isNarrow = () => matchMedia('(max-width:900px)').matches;
+
+const nodeEls = {};
+document.querySelectorAll('.node').forEach(el => { nodeEls[el.dataset.id] = el; });
+const NODE_IDS = Object.keys(nodeEls);
+
+document.querySelectorAll('[data-i]').forEach(el => {
+  el.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[el.dataset.i]}</svg>`;
+});
+
+/* ================= الحالة ================= */
+let W = 0, H = 0, pos = {}, edges = [], particles = [];
+let pinned = 'hub', shown = 'hub', filter = 'all';
+let tourOn = false, tourIdx = 0, tourTimer = null;
+
+const allowed = id => id === 'hub' || id === 'contact' || !SECTORS[filter] || SECTORS[filter].includes(id);
+
+/* ================= التخطيط المحسوب ================= */
+function computeLayout() {
+  W = diagram.clientWidth;
+  H = diagram.clientHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  pos = {};
+  const narrow = isNarrow();
+
+  if (!narrow) {
+    /* ديسكتوب: توزيع دائري منتظم حول المركز */
+    const nw = 172, nh = 62;
+    const hub = { x: W / 2, y: H / 2 };
+    const rx = W / 2 - nw / 2 - 4;
+    const ry = H / 2 - nh / 2 - 4;
+    ORDER_WIDE.forEach((id, i) => {
+      const a = -Math.PI / 2 + i * (Math.PI * 2 / ORDER_WIDE.length);
+      pos[id] = { x: hub.x + rx * Math.cos(a), y: hub.y + ry * Math.sin(a) };
+    });
+    pos.hub = hub;
+  } else {
+    /* موبايل: المركز في الأعلى، والعقد في عمودين متقابلين */
+    const nw = 150, nh = 54;
+    const hub = { x: W / 2, y: 92 };
+    const colL = nw / 2 + 4, colR = W - nw / 2 - 4;
+    const top = 210;
+    const gap = (H - top - nh / 2 - 12) / 3;
+    ORDER_NARROW.forEach((id, i) => {
+      const row = Math.floor(i / 2);
+      const left = i % 2 === 0;
+      pos[id] = { x: left ? colL : colR, y: top + row * gap };
+    });
+    pos.hub = hub;
+  }
+
+  /* وضع العناصر */
+  hubEl.style.left = pos.hub.x + 'px';
+  hubEl.style.top = pos.hub.y + 'px';
+  NODE_IDS.forEach(id => {
+    if (id === 'hub') return;
+    nodeEls[id].style.left = pos[id].x + 'px';
+    nodeEls[id].style.top = pos[id].y + 'px';
+  });
+
+  /* الخطوط بين المركز والعقد */
+  edges = NODE_IDS.filter(id => id !== 'hub').map(id => {
+    const p0 = pos.hub, p1 = pos[id];
+    const dx = p1.x - p0.x, dy = p1.y - p0.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const bend = d * (narrow ? 0.08 : 0.12);
+    return {
+      id, p0, p1,
+      c: { x: (p0.x + p1.x) / 2 - dy / d * bend, y: (p0.y + p1.y) / 2 + dx / d * bend }
+    };
+  });
+
+  if (!particles.length) seedParticles();
+}
+
+function seedParticles() {
+  particles = [];
+  edges.forEach(e => {
+    for (let k = 0; k < 3; k++) {
+      particles.push({ edge: e, t: Math.random(), speed: 0.08 + Math.random() * 0.1, dir: k % 2 ? -1 : 1 });
+    }
+  });
+}
+
+function bez(e, t) {
+  const u = 1 - t;
+  return {
+    x: u*u*e.p0.x + 2*u*t*e.c.x + t*t*e.p1.x,
+    y: u*u*e.p0.y + 2*u*t*e.c.y + t*t*e.p1.y
+  };
+}
+
+/* ================= الرسم ================= */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  ctx.clearRect(0, 0, W, H);
+
+  edges.forEach(e => {
+    const focus = shown === 'hub' || shown === e.id;
+    const ok = allowed(e.id);
+    ctx.beginPath();
+    ctx.moveTo(e.p0.x, e.p0.y);
+    ctx.quadraticCurveTo(e.c.x, e.c.y, e.p1.x, e.p1.y);
+    ctx.strokeStyle = !ok ? 'rgba(125,182,247,0.05)' : focus ? 'rgba(45,212,191,0.38)' : 'rgba(125,182,247,0.14)';
+    ctx.lineWidth = focus && ok ? 1.5 : 1;
+    ctx.stroke();
+  });
+
+  particles.forEach(p => {
+    const ok = allowed(p.edge.id);
+    if (!reduce) p.t = (p.t + p.speed * dt * (ok ? 1 : 0.35)) % 1;
+    const t = p.dir > 0 ? p.t : 1 - p.t;
+    const pt = bez(p.edge, t);
+    const focus = shown === 'hub' || shown === p.edge.id;
+    const col = p.dir > 0 ? '45,212,191' : '125,182,247';
+    const a = !ok ? 0.1 : focus ? 0.95 : 0.45;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, focus && ok ? 2.6 : 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${col},${a})`;
+    ctx.shadowColor = `rgba(${col},0.9)`;
+    ctx.shadowBlur = focus && ok ? 12 : 6;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+
+  if (!reduce) requestAnimationFrame(frame);
+}
+
+/* ================= العرض ================= */
+function render(id) {
+  const d = DATA[id];
+  shown = id;
+  Object.entries(nodeEls).forEach(([k, el]) => el.classList.toggle('active', k === id));
+  hubEl.classList.toggle('active', id === 'hub');
+
+  cB.classList.add('swap');
+  const apply = () => {
+    cK.textContent = d.k;
+    cT.textContent = d.t;
+    cB.textContent = d.b;
+    cG.innerHTML = d.tags.map(t => `<span>${t}</span>`).join('');
+    cWa.classList.toggle('show', d.cta);
+    cCall.style.display = d.cta ? 'none' : '';
+    cB.classList.remove('swap');
+  };
+  reduce ? apply() : setTimeout(apply, 160);
+}
+
+function flash(id) {
+  const el = id === 'hub' ? hubEl : nodeEls[id];
+  if (!el || reduce) return;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+function pin(id) {
+  pinned = id;
+  render(id);
+  flash(id);
+  if (isNarrow()) openSheet();
+}
+
+function openSheet() { card.classList.add('open'); scrim.classList.add('open'); fab.classList.add('hide'); }
+function closeSheet() { card.classList.remove('open'); scrim.classList.remove('open'); fab.classList.remove('hide'); }
+
+/* ================= الفلاتر ================= */
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll('.chip[data-f]').forEach(c => c.setAttribute('aria-pressed', c.dataset.f === f));
+  NODE_IDS.forEach(id => {
+    if (id === 'hub') return;
+    nodeEls[id].classList.toggle('dim', !allowed(id));
+  });
+  statusEl.textContent = f === 'all'
+    ? 'تعرض كل الخدمات.'
+    : `الخدمات الأنسب لـ${SECTOR_NAMES[f]} ظاهرة بوضوح، والباقي باهت.`;
+}
+document.querySelectorAll('.chip[data-f]').forEach(c => {
+  c.addEventListener('click', () => { stopTour(); setFilter(c.dataset.f); });
+});
+
+/* ================= العرض السريع ================= */
+function tourStep() {
+  const list = ORDER_WIDE.filter(allowed);
+  const id = list[tourIdx % list.length];
+  tourIdx++;
+  pinned = id;
+  render(id);
+  flash(id);
+  tourTimer = setTimeout(tourStep, 3200);
+}
+function startTour() {
+  tourOn = true;
+  tourBtn.setAttribute('aria-pressed', 'true');
+  tourBtn.textContent = 'إيقاف العرض';
+  tourIdx = 0;
+  tourStep();
+}
+function stopTour() {
+  if (!tourOn) return;
+  tourOn = false;
+  clearTimeout(tourTimer);
+  tourBtn.setAttribute('aria-pressed', 'false');
+  tourBtn.textContent = 'عرض سريع';
+}
+tourBtn.addEventListener('click', () => tourOn ? stopTour() : startTour());
+
+/* ================= التفاعل ================= */
+NODE_IDS.forEach(id => {
+  const el = nodeEls[id];
+  el.addEventListener('click', () => { stopTour(); pin(id); });
+  if (finePointer) {
+    el.addEventListener('pointerenter', () => { if (!tourOn) render(id); });
+    el.addEventListener('pointerleave', () => { if (!tourOn) render(pinned); });
+  }
+});
+hubEl.addEventListener('click', () => { stopTour(); pin('hub'); });
+
+function step(dir) {
+  stopTour();
+  const list = ORDER_WIDE.filter(allowed);
+  const i = list.indexOf(pinned);
+  const next = i === -1 ? list[0] : list[(i + dir + list.length) % list.length];
+  pin(next);
+}
+document.getElementById('next').addEventListener('click', () => step(1));
+document.getElementById('prev').addEventListener('click', () => step(-1));
+
+function closeDetail() {
+  stopTour();
+  if (isNarrow()) closeSheet();
+  else pin('hub');
+}
+document.getElementById('close').addEventListener('click', closeDetail);
+scrim.addEventListener('click', closeSheet);
+
+/* سحب الشيت لأسفل للإغلاق */
+let dragStart = null, dragDelta = 0;
+grab.addEventListener('pointerdown', e => {
+  dragStart = e.clientY; dragDelta = 0;
+  card.style.transition = 'none';
+  grab.setPointerCapture(e.pointerId);
+});
+grab.addEventListener('pointermove', e => {
+  if (dragStart === null) return;
+  dragDelta = Math.max(0, e.clientY - dragStart);
+  card.style.transform = `translateY(${dragDelta}px)`;
+});
+grab.addEventListener('pointerup', () => {
+  if (dragStart === null) return;
+  card.style.transition = '';
+  card.style.transform = '';
+  if (dragDelta > 90) closeSheet();
+  dragStart = null;
+});
+
+/* لوحة المفاتيح */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeDetail(); return; }
+  const focusable = ORDER_WIDE.filter(allowed).map(id => nodeEls[id]);
+  const idx = focusable.indexOf(document.activeElement);
+  if (idx === -1) return;
+  let n = null;
+  if (['ArrowRight','ArrowDown'].includes(e.key)) n = focusable[(idx + 1) % focusable.length];
+  if (['ArrowLeft','ArrowUp'].includes(e.key)) n = focusable[(idx - 1 + focusable.length) % focusable.length];
+  if (n) { e.preventDefault(); n.focus(); }
+});
+
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('.chip.tour')) stopTour();
+}, { passive: true });
+
+/* ================= التشغيل ================= */
+setFilter('all');
+computeLayout();
+render('hub');
+new ResizeObserver(() => computeLayout()).observe(diagram);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
